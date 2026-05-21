@@ -1,34 +1,15 @@
+import Header from "@/components/Header";
+import ContactForm from "@/components/ContactForm";
+
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      {/* ナビゲーション */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center">
-              <span className="text-white text-sm font-bold">AI</span>
-            </div>
-            <span className="font-bold text-gray-900 text-lg">AI研修プログラム</span>
-          </div>
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#features" className="text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors">特徴</a>
-            <a href="#curriculum" className="text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors">カリキュラム</a>
-            <a href="#target" className="text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors">対象者</a>
-            <a href="#faq" className="text-gray-600 hover:text-blue-600 text-sm font-medium transition-colors">FAQ</a>
-          </nav>
-          <a
-            href="#contact"
-            className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shadow-sm"
-          >
-            無料相談する
-          </a>
-        </div>
-      </header>
+      <Header />
 
       <main>
         {/* ヒーローセクション */}
         <section className="pt-24 pb-20 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white overflow-hidden relative">
-          <div className="absolute inset-0 opacity-20" style={{backgroundImage: "radial-gradient(circle at 20% 50%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)"}} />
+          <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 20% 50%, #3b82f6 0%, transparent 50%), radial-gradient(circle at 80% 20%, #6366f1 0%, transparent 50%)" }} />
           <div className="max-w-6xl mx-auto px-6 relative">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 bg-blue-500/20 border border-blue-400/30 rounded-full px-4 py-1.5 mb-6">
@@ -63,15 +44,15 @@ export default function Home() {
                   カリキュラムを見る
                 </a>
               </div>
-              <div className="mt-12 flex flex-wrap gap-8 text-slate-300">
+              <div className="mt-12 grid grid-cols-3 gap-4 max-w-sm sm:max-w-none sm:flex sm:gap-8 text-slate-300">
                 {[
                   { num: "500+", label: "導入企業数" },
                   { num: "12,000+", label: "受講者数" },
                   { num: "98%", label: "満足度" },
                 ].map((stat) => (
                   <div key={stat.label}>
-                    <div className="text-3xl font-extrabold text-white">{stat.num}</div>
-                    <div className="text-sm mt-0.5">{stat.label}</div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-white">{stat.num}</div>
+                    <div className="text-xs sm:text-sm mt-0.5">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -93,9 +74,10 @@ export default function Home() {
                 "AI活用の成功事例を社内で作れていない",
               ].map((issue) => (
                 <div key={issue} className="flex items-start gap-3 bg-white rounded-xl p-4 shadow-sm border border-gray-100">
-                  <span className="text-red-500 mt-0.5 flex-shrink-0">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  {/* ✕アイコン（問題を示す） */}
+                  <span className="flex-shrink-0 mt-0.5 w-5 h-5 rounded-full bg-red-100 flex items-center justify-center">
+                    <svg className="w-3 h-3 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   </span>
                   <p className="text-gray-700 text-sm font-medium">{issue}</p>
@@ -223,7 +205,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 実績・導入事例 */}
+        {/* 実績バー */}
         <section className="py-16 bg-blue-600 text-white">
           <div className="max-w-6xl mx-auto px-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -249,7 +231,8 @@ export default function Home() {
               <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Testimonials</span>
               <h2 className="mt-2 text-3xl md:text-4xl font-extrabold text-gray-900">受講者の声</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* モバイル：横スクロール、PC：3カラムグリッド */}
+            <div className="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto pb-4 md:pb-0 snap-x snap-mandatory md:overflow-visible">
               {[
                 {
                   name: "田中 健一",
@@ -270,7 +253,10 @@ export default function Home() {
                   rating: 5,
                 },
               ].map((testimonial) => (
-                <div key={testimonial.name} className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100">
+                <div
+                  key={testimonial.name}
+                  className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 flex-shrink-0 w-[80vw] md:w-auto snap-center"
+                >
                   <div className="flex mb-3">
                     {Array.from({ length: testimonial.rating }).map((_, i) => (
                       <span key={i} className="text-yellow-400 text-lg">★</span>
@@ -278,7 +264,7 @@ export default function Home() {
                   </div>
                   <p className="text-gray-700 leading-relaxed mb-5 text-sm">&ldquo;{testimonial.comment}&rdquo;</p>
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-bold text-sm">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
                       {testimonial.name[0]}
                     </div>
                     <div>
@@ -323,9 +309,17 @@ export default function Home() {
                 },
               ].map((faq, i) => (
                 <details key={i} className="group bg-white border border-gray-200 rounded-xl overflow-hidden">
-                  <summary className="flex items-center justify-between p-6 cursor-pointer font-semibold text-gray-900 hover:bg-gray-50 transition-colors">
+                  <summary className="flex items-center justify-between p-6 cursor-pointer font-semibold text-gray-900 hover:bg-gray-50 transition-colors list-none">
                     <span>{faq.q}</span>
-                    <span className="text-blue-500 group-open:rotate-180 transition-transform text-xl flex-shrink-0 ml-4">▼</span>
+                    {/* SVGシェブロン */}
+                    <svg
+                      className="w-5 h-5 text-blue-500 flex-shrink-0 ml-4 transition-transform duration-200 group-open:rotate-180"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
                   </summary>
                   <div className="px-6 pb-6 text-gray-600 leading-relaxed text-sm">
                     {faq.a}
@@ -346,43 +340,7 @@ export default function Home() {
               貴社の状況をヒアリングした上で、最適な研修プランをご提案します。<br />
               費用は一切かかりません。お気軽にお問い合わせください。
             </p>
-            <form className="bg-white rounded-2xl p-8 text-left shadow-2xl">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">お名前 <span className="text-red-500">*</span></label>
-                  <input type="text" placeholder="山田 太郎" className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">会社名 <span className="text-red-500">*</span></label>
-                  <input type="text" placeholder="株式会社〇〇" className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">メールアドレス <span className="text-red-500">*</span></label>
-                  <input type="email" placeholder="taro@example.com" className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">受講予定人数</label>
-                  <select className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm bg-white">
-                    <option value="">選択してください</option>
-                    <option value="5-10">5〜10名</option>
-                    <option value="11-30">11〜30名</option>
-                    <option value="31-50">31〜50名</option>
-                    <option value="51+">51名以上</option>
-                  </select>
-                </div>
-              </div>
-              <div className="mb-6">
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">ご相談内容・ご要望</label>
-                <textarea rows={4} placeholder="研修の目的、業種、現在のAI活用状況など、自由にお書きください" className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm resize-none" />
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl text-base transition-colors shadow-lg"
-              >
-                無料相談を申し込む
-              </button>
-              <p className="text-center text-gray-400 text-xs mt-3">通常2営業日以内にご返信します</p>
-            </form>
+            <ContactForm />
           </div>
         </section>
       </main>
